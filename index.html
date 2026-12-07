@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MILYN - เหมารถทั่วไทย รถเช่าพร้อมคนขับ รับส่งสนามบิน รถตู้ VIP 24 ชม.</title>
+<meta name="description" content="MILYN บริการเหมารถทั่วไทย รถเช่าพร้อมคนขับมืออาชีพ รับส่งสนามบิน รถตู้ VIP เหมารายวัน เที่ยวต่างจังหวัด บริการ 24 ชั่วโมง โทร 083-531-0641">
+<meta name="theme-color" content="#050d1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050d1f;--bg2:#08142b;--bg3:#0c1c3a;
+  --gold1:#fff1b8;--gold2:#f4c95d;--gold3:#d99a22;
+  --teal:#2dd4bf;--violet:#8b5cf6;--rose:#fb7185;--sky:#38bdf8;--lime:#a3e635;
+  --text:#f1f5fb;--muted:#a3b4cc;--line:rgba(244,201,93,.28);
+  --glass:rgba(255,255,255,.06);--r:24px;--sh:0 24px 70px rgba(0,0,0,.5);
+  --gold:linear-gradient(135deg,#fff1b8 0%,#f4c95d 45%,#d99a22 100%);
+  --aurora:linear-gradient(120deg,#f4c95d,#fb7185 35%,#8b5cf6 65%,#2dd4bf);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:78px}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto;position:relative}
+section{padding:88px 0;position:relative}
+
+/* ambient glowing orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:var(--violet);top:-80px;left:-120px}
+.o2{width:340px;height:340px;background:var(--teal);bottom:-60px;right:-100px;animation-delay:-5s}
+.o3{width:300px;height:300px;background:var(--rose);top:30%;right:10%;opacity:.2;animation-delay:-9s}
+.o4{width:320px;height:320px;background:var(--gold3);top:10%;left:30%;opacity:.22}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px;font-weight:500}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--aurora);border-radius:2px}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;font-weight:700;margin-bottom:14px}
+h2 em{font-style:normal;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{color:var(--muted);font-weight:300;max-width:680px}
+.center{text-align:center}.center .lead{margin-inline:auto}.center .eyebrow{justify-content:center}
+.head{margin-bottom:46px}
+
+/* ===== image holders ===== */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--bg3),var(--bg2) 60%,#1b2d57)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .8s}
+
+/* ===== SLOTS: profile + logo (dashed placeholder until you add the file) ===== */
+.slot{position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 10px,rgba(255,255,255,.015) 10px 20px);
+  border:2px dashed rgba(244,201,93,.55);color:var(--gold2);font-size:.72rem;line-height:1.35;font-weight:500}
+.slot::before{content:attr(data-label);padding:6px;position:relative;z-index:0;white-space:pre-line}
+.slot img{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:var(--bg2)}
+.slot.logo img{object-fit:contain;padding:6%}
+.slot.profile img{object-fit:cover}
+.slot.round{border-radius:50%}
+.slot.sq{border-radius:20px}
+.slot.has-img{border-style:solid;border-color:var(--gold2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font:600 1rem 'Prompt',sans-serif;border:1px solid transparent;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.b-gold{background:var(--gold);color:#1c1303;box-shadow:0 10px 30px rgba(244,201,93,.4)}
+.b-call{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04210f;box-shadow:0 8px 24px rgba(34,197,94,.35)}
+.b-line{background:linear-gradient(135deg,#22e07a,#06b04a);color:#fff;box-shadow:0 8px 24px rgba(6,199,85,.35)}
+.b-wa{background:linear-gradient(135deg,#4ff08e,#1fb855);color:#04210f;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.b-ghost{border-color:var(--line);background:var(--glass);color:var(--text)}
+.b-ghost:hover{border-color:var(--gold2);background:rgba(244,201,93,.1)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:100;background:rgba(5,13,31,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--aurora);opacity:.8}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .slot{width:50px;height:50px;flex:none;font-size:.5rem}
+.logo b{font:italic 600 1.85rem 'Playfair Display',serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;display:block}
+.logo small{display:block;font-size:.58rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.top-cta{display:flex;gap:8px}.top-cta .btn{padding:9px 18px;font-size:.88rem}
+.nav-scroll{border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll .wrap{display:flex;gap:8px;padding:10px 0;width:max-content;min-width:100%}
+.nav-scroll a{white-space:nowrap;font-size:.85rem;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#dbe4f2;transition:.25s}
+.nav-scroll a:nth-child(5n+1):hover{border-color:var(--gold2);color:var(--gold1)}
+.nav-scroll a:nth-child(5n+2):hover{border-color:var(--teal);color:var(--teal)}
+.nav-scroll a:nth-child(5n+3):hover{border-color:var(--rose);color:var(--rose)}
+.nav-scroll a:nth-child(5n+4):hover{border-color:var(--violet);color:#c4b5fd}
+.nav-scroll a:nth-child(5n+5):hover{border-color:var(--sky);color:var(--sky)}
+
+/* hero */
+.hero{padding:56px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 85% 0,rgba(244,201,93,.18),transparent 55%),
+  radial-gradient(ellipse at 0 100%,rgba(139,92,246,.2),transparent 55%)}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.83rem;color:var(--gold1);margin-bottom:20px;backdrop-filter:blur(8px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.7)}70%{box-shadow:0 0 0 11px rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.15;font-weight:800;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+.hero p.sub{color:#cbd6e6;font-weight:300;font-size:1.06rem;margin-bottom:26px;max-width:540px}
+.book-big{margin-top:24px;width:100%;max-width:420px;padding:17px;font-size:1.12rem}
+
+/* hero visual */
+.hero-visual{position:relative}
+.hero-img{aspect-ratio:16/11;border-radius:30px;border:1px solid var(--line);box-shadow:var(--sh)}
+.hero-glow{position:absolute;inset:-3px;border-radius:33px;background:var(--aurora);z-index:-1;filter:blur(22px);opacity:.55}
+.hero-logo{position:absolute;top:-26px;right:18px;width:96px;height:96px;background:var(--bg);box-shadow:var(--sh);z-index:4}
+.hero-profile{position:absolute;left:-22px;bottom:-34px;display:flex;gap:14px;align-items:center;padding:12px 22px 12px 12px;border-radius:999px;background:rgba(5,13,31,.88);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--sh);z-index:4;animation:float 5s ease-in-out infinite}
+.hero-profile .slot{width:74px;height:74px;flex:none}
+.hero-profile b{display:block;line-height:1.2}.hero-profile small{color:var(--gold2);font-size:.78rem}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* stats / counters */
+.stats-band{padding:0;margin-top:-6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{position:relative;padding:28px 18px;text-align:center;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);overflow:hidden;transition:.4s}
+.stat::before{content:"";position:absolute;inset:0;opacity:.18;background:var(--c)}
+.stat::after{content:"";position:absolute;left:20%;right:20%;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--c)}
+.stat:hover{transform:translateY(-8px);border-color:var(--c)}
+.stat .num{position:relative;display:block;font-size:clamp(2.4rem,6vw,3.8rem);font-weight:800;line-height:1.1;background:var(--c);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat .lbl{position:relative;font-size:.92rem;color:#d4deec}
+.s1{--c:linear-gradient(135deg,#fff1b8,#f4c95d,#d99a22)}
+.s2{--c:linear-gradient(135deg,#7dd3fc,#38bdf8,#8b5cf6)}
+.s3{--c:linear-gradient(135deg,#99f6e4,#2dd4bf,#a3e635)}
+
+/* strip */
+.strip{padding:56px 0 20px}
+.strip-track{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.strip-track .ph{aspect-ratio:1;border-radius:18px;border:1px solid var(--line)}
+.strip-track .ph:hover img{transform:scale(1.12)}
+.strip-track .ph:nth-child(odd){transform:translateY(10px)}
+
+/* why cards (colourful) */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why .w{padding:26px 22px;border-radius:24px;background:var(--glass);border:1px solid rgba(255,255,255,.1);transition:.4s;position:relative;overflow:hidden}
+.why .w::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:var(--c);filter:blur(50px);opacity:.28;top:-40px;right:-40px}
+.why .w:hover{transform:translateY(-8px);border-color:var(--c)}
+.why .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--c);margin-bottom:14px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.why h3{font-size:1.08rem;margin-bottom:4px;position:relative}.why p{color:var(--muted);font-size:.9rem;font-weight:300;position:relative}
+.w1{--c:linear-gradient(135deg,#f4c95d,#fb923c)}.w2{--c:linear-gradient(135deg,#2dd4bf,#38bdf8)}.w3{--c:linear-gradient(135deg,#8b5cf6,#fb7185)}.w4{--c:linear-gradient(135deg,#a3e635,#2dd4bf)}
+
+/* intro */
+.intro{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:30px;padding:42px;position:relative;overflow:hidden}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(139,92,246,.2),transparent 50%)}
+.intro>*{position:relative}
+.intro p{color:#d0dbeb;font-weight:300;margin-bottom:22px}.intro p b{color:var(--gold1);font-weight:600}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;list-style:none;margin-bottom:26px}
+.links a{display:flex;gap:10px;padding:13px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(5,13,31,.55);transition:.25s;font-size:.95rem}
+.links a::before{content:"➜";color:var(--teal)}
+.links a:hover{border-color:var(--teal);transform:translateX(5px)}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.feat.rev .feat-img{order:2}
+.feat-img{aspect-ratio:4/3;border-radius:30px;border:1px solid var(--line);box-shadow:var(--sh)}
+.feat-img.tall{aspect-ratio:4/5}
+.feat-img:hover img{transform:scale(1.06)}
+.feat-wrap{position:relative}
+.feat-wrap::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:30px;background:var(--aurora);opacity:.3;z-index:-1;filter:blur(2px)}
+.feat p{color:var(--muted);font-weight:300;margin-bottom:22px}
+.ticks{list-style:none;display:grid;gap:9px;margin-bottom:26px}
+.ticks li{display:flex;gap:12px;color:#d3deed;font-size:.96rem;align-items:center}
+.ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--lime));color:#04210f}
+.alt{background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+.tag-logo{position:absolute;left:16px;top:16px;width:64px;height:64px;z-index:4;background:rgba(5,13,31,.85);backdrop-filter:blur(8px);font-size:.5rem}
+
+/* cars */
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.car{border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.12);background:var(--bg2);transition:.4s;display:flex;flex-direction:column;position:relative}
+.car::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);z-index:5}
+.car:hover{transform:translateY(-10px);border-color:var(--c);box-shadow:var(--sh)}
+.car:hover img{transform:scale(1.08)}
+.car .ph{aspect-ratio:4/3}
+.car .in{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.car h3{font-size:1.2rem}
+.car .seat{display:inline-block;width:fit-content;font-size:.8rem;padding:4px 14px;border-radius:999px;background:var(--c);color:#06101d;font-weight:600}
+.car p{color:var(--muted);font-weight:300;font-size:.92rem;flex:1}
+.c1{--c:linear-gradient(135deg,#7dd3fc,#38bdf8)}.c2{--c:linear-gradient(135deg,#f4c95d,#fb923c)}.c3{--c:linear-gradient(135deg,#99f6e4,#2dd4bf)}.c4{--c:linear-gradient(135deg,#c4b5fd,#fb7185)}
+.van-ph{display:grid;place-items:center;text-align:center;color:var(--muted)}
+.van-ph b{display:block;font-size:3.6rem;line-height:1.1}.van-ph span{position:relative;z-index:2;font-size:.9rem}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:34px}
+.size{text-align:center;padding:32px 20px;border-radius:var(--r);border:1px solid rgba(255,255,255,.12);background:var(--glass);transition:.35s;position:relative;overflow:hidden}
+.size::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.12}
+.size:hover{transform:translateY(-8px);border-color:var(--c)}
+.size .n{position:relative;font-size:2.8rem;font-weight:800;line-height:1;background:var(--c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.size h3{position:relative;font-size:1.05rem;margin:8px 0 4px}.size small{position:relative;color:var(--muted)}
+.size:nth-child(1){--c:linear-gradient(135deg,#7dd3fc,#38bdf8)}.size:nth-child(2){--c:linear-gradient(135deg,#f4c95d,#fb7185)}.size:nth-child(3){--c:linear-gradient(135deg,#c4b5fd,#8b5cf6)}
+.note{color:var(--muted);font-weight:300;font-size:.93rem;max-width:840px}
+
+/* driver profile card */
+.driver{display:grid;grid-template-columns:.7fr 1.3fr;gap:36px;align-items:center;margin-top:46px;padding:28px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));position:relative;overflow:hidden}
+.driver::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--violet);filter:blur(90px);opacity:.3;right:-60px;top:-60px}
+.driver>*{position:relative}
+.driver .pf{display:flex;flex-direction:column;align-items:center;gap:14px}
+.driver .slot.profile{width:min(100%,250px);aspect-ratio:1}
+.driver .slot.logo{width:84px;height:84px}
+.driver p{color:var(--muted);font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:.8rem;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(244,201,93,.08);color:var(--gold1)}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0 28px}
+.tip{padding:14px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:var(--glass);font-size:.94rem}
+.tip::before{content:"✦ ";color:var(--rose)}
+
+/* contact + form */
+.form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+.contacts{display:grid;gap:14px;margin-top:26px}
+.contact{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:var(--glass);transition:.3s}
+.contact:hover{border-color:var(--gold2);transform:translateX(8px);background:rgba(244,201,93,.07)}
+.ci{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.contact small{display:block;color:var(--gold2);font-size:.72rem;letter-spacing:.12em}.contact b{font-weight:500}
+form{padding:34px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:var(--sh);position:relative}
+.form-top{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.form-top .slot{width:58px;height:58px;flex:none;font-size:.5rem}
+form h3{font-size:1.4rem}.hint{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:5px}.fld.full{grid-column:1/-1}
+label{font-size:.8rem;color:var(--gold1)}
+input,select,textarea{width:100%;padding:12px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(5,13,31,.7);color:var(--text);font:inherit;font-size:.95rem;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+textarea{min-height:88px;resize:vertical}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#030812;padding:50px 0 26px;text-align:center;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--aurora)}
+footer .slot{width:96px;height:96px;margin:0 auto 14px}
+footer .brand{font:italic 600 2rem 'Playfair Display',serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{color:var(--muted);font-size:.9rem;font-weight:300}
+.copy{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:150;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(5,13,31,.93);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.dock a{padding:11px 6px;border-radius:14px;text-align:center;font-weight:700;font-size:.95rem;transition:.25s}
+.dock a:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.toast{position:fixed;left:50%;bottom:94px;transform:translate(-50%,160px);background:var(--gold);color:#1c1303;padding:13px 24px;border-radius:999px;font-weight:600;z-index:300;transition:.4s;box-shadow:var(--sh);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .85s,transform .85s}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+@media(max-width:960px){
+  .hero-grid,.feat,.form-wrap,.driver{grid-template-columns:1fr}
+  .feat.rev .feat-img{order:0}
+  .strip-track{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .top-cta{display:none}
+  .hero-visual{margin-bottom:30px}
+  .hero-profile{left:8px}
+  .feat-wrap::before{display:none}
+}
+@media(max-width:620px){
+  section{padding:60px 0}
+  .sizes,.fg,.fa,.why{grid-template-columns:1fr}
+  .stats{gap:10px}.stat{padding:20px 6px}.stat .lbl{font-size:.75rem}
+  .intro,form{padding:24px}
+  .bar{height:64px}html{scroll-padding-top:124px}
+  .hero-logo{width:74px;height:74px;right:10px;top:-20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo">
+      <div class="slot logo round" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้ Milyn" onerror="this.remove()"></div>
+      <div><b>Milyn</b><small>Private Car Charter</small></div>
+    </a>
+    <div class="top-cta">
+      <a class="btn b-call" href="tel:0835310641">📞 โทร</a>
+      <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE</a>
+      <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <nav class="nav-scroll"><div class="wrap">
+    <a href="#taxi">จองด่วน / ล่วงหน้า</a>
+    <a href="#airport">รับส่งสนามบิน</a>
+    <a href="#cars">รถที่ให้บริการ</a>
+    <a href="#rent">เช่ารถพร้อมคนขับ</a>
+    <a href="#van">เหมารถตู้ VIP</a>
+    <a href="#province">ขนาดรถ / เหมาทั่วไทย</a>
+    <a href="#contact">ติดต่อเรา</a>
+  </div></nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="grid-lines"></div>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <div class="pill"><i></i> เปิดให้บริการ 24 ชั่วโมง ทุกวัน</div>
+      <h1><em>เหมารถทั่วไทย</em><br>พร้อมคนขับมืออาชีพ</h1>
+      <p class="sub">บริการรถเหมาส่วนตัว รับ-ส่งสนามบิน เที่ยวต่างจังหวัด ธุรกิจ ครอบครัว และกรุ๊ปทัวร์ ปลอดภัย สะดวกสบาย ตรงเวลา — Your Journey, Our Care</p>
+      <div class="btn-row">
+        <a class="btn b-call" href="tel:0835310641">📞 โทร</a>
+        <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE</a>
+        <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <a class="btn b-gold book-big" href="#contact">🚘 จองบริการทันที</a>
+    </div>
+    <div class="hero-visual rv d1">
+      <div class="hero-glow"></div>
+      <div class="ph hero-img"><img src="images/owner-banner.jpg" alt="MILYN บริการรถเหมาทั่วไทย" onerror="this.style.display='none'"></div>
+      <div class="slot logo round hero-logo" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้ Milyn" onerror="this.remove()"></div>
+      <div class="hero-profile">
+        <div class="slot profile round" data-label="ใส่&#10;รูปโปรไฟล์"><img src="images/profile.jpg" alt="โปรไฟล์ Milyn" onerror="this.remove()"></div>
+        <div><b>Milyn</b><small>คนขับ / เจ้าของบริการ</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COUNTERS ===================== -->
+<section class="stats-band">
+  <div class="wrap stats" id="stats">
+    <div class="stat s1 rv"><span class="num"><span class="count" data-to="10">0</span>+</span><span class="lbl">ปีประสบการณ์</span></div>
+    <div class="stat s2 rv d1"><span class="num"><span class="count" data-to="77">0</span></span><span class="lbl">จังหวัดทั่วไทย</span></div>
+    <div class="stat s3 rv d2"><span class="num"><span class="count" data-to="24">0</span>/<span class="count" data-to="7">0</span></span><span class="lbl">พร้อมให้บริการ</span></div>
+  </div>
+</section>
+
+<!-- ===================== PHOTO STRIP ===================== -->
+<section class="strip">
+  <div class="wrap strip-track">
+    <div class="ph rv"><img src="images/fortuner-seaview.jpg" alt="รถเหมา Fortuner" onerror="this.style.display='none'"></div>
+    <div class="ph rv d1"><img src="images/camry-black.jpg" alt="รถเหมา Camry" onerror="this.style.display='none'"></div>
+    <div class="ph rv d2"><img src="images/corolla-silver-front.jpg" alt="รถเหมา Corolla Altis" onerror="this.style.display='none'"></div>
+    <div class="ph rv"><img src="images/corolla-silver-side.jpg" alt="รถเหมา Corolla ข้างรถ" onerror="this.style.display='none'"></div>
+    <div class="ph rv d1"><img src="images/owner-portrait.jpg" alt="คนขับมืออาชีพ" onerror="this.style.display='none'"></div>
+    <div class="ph rv d2"><img src="images/owner-banner.jpg" alt="Milyn Private Car Charter" onerror="this.style.display='none'"></div>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<section style="padding-top:50px;padding-bottom:30px">
+  <div class="wrap why">
+    <div class="w w1 rv"><div class="ic">🛡️</div><h3>ปลอดภัย มั่นใจ</h3><p>คนขับมืออาชีพ รถพร้อมใช้งาน</p></div>
+    <div class="w w2 rv d1"><div class="ic">🛋️</div><h3>สะดวกสบาย</h3><p>รถสะอาด แอร์เย็น นั่งสบาย</p></div>
+    <div class="w w3 rv d2"><div class="ic">⏱️</div><h3>ตรงต่อเวลา</h3><p>ไม่พลาดทุกการเดินทาง</p></div>
+    <div class="w w4 rv d3"><div class="ic">😊</div><h3>บริการด้วยใจ</h3><p>ดูแลเหมือนคนในครอบครัว</p></div>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section style="padding-top:40px">
+  <div class="wrap"><div class="intro rv">
+    <p>ต้องการรถเหมาเดินทางทั่วไทย ไปสนามบิน เที่ยวทะเล ขึ้นดอย หรือไปประชุมต่างจังหวัดใช่ไหม? <b>MILYN ให้บริการเหมารถทั่วไทย พร้อมคนขับมืออาชีพ</b> แจ้งจุดรับ-ส่งและโปรแกรมทางโทรหรือ LINE ได้เลย ไม่ว่าจะเดินทางคนเดียว ครอบครัว นักท่องเที่ยว หรือคณะธุรกิจ เราจัดรถให้เหมาะกับทุกการเดินทาง</p>
+    <ul class="links">
+      <li><a href="#taxi">บริการเรียก-เหมารถ ด่วน / จองล่วงหน้า</a></li>
+      <li><a href="#airport">บริการรับส่งสนามบินทั่วไทย</a></li>
+      <li><a href="#rent">บริการเช่ารถพร้อมคนขับ</a></li>
+      <li><a href="#van">บริการเหมารถตู้ VIP พร้อมคนขับ</a></li>
+      <li><a href="#province">เลือกขนาดรถเหมาทั่วไทย</a></li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn b-call" href="tel:0835310641">📞 083-531-0641</a>
+      <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE OA แอดเพื่อน</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===================== AIRPORT ===================== -->
+<section id="airport" class="alt">
+  <div class="orb o4"></div>
+  <div class="wrap feat">
+    <div class="rv">
+      <span class="eyebrow">Airport Transfer</span>
+      <h2>บริการรับส่ง <em>สนามบิน</em></h2>
+      <p>บริการรถเหมารับ-ส่งสนามบินสุวรรณภูมิ ดอนเมือง และสนามบินทั่วไทย รวมถึงสถานีรถไฟ สถานีขนส่ง และที่พัก จองล่วงหน้าได้ ตรงเวลา ช่วยยกสัมภาระ ให้บริการตลอด 24 ชั่วโมง</p>
+      <ul class="ticks"><li>ติดตามเที่ยวบิน ไม่ต้องกังวลเรื่องดีเลย์</li><li>คนขับรอรับตรงเวลา ช่วยดูแลสัมภาระ</li><li>ราคาเหมาชัดเจนก่อนเดินทาง</li></ul>
+      <div class="btn-row">
+        <a class="btn b-call" href="tel:0835310641">โทรจองรถ</a>
+        <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE OA</a>
+        <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="feat-wrap rv d1">
+      <div class="ph feat-img"><img src="images/camry-black.jpg" alt="บริการรับส่งสนามบิน" onerror="this.style.display='none'"></div>
+      <div class="slot logo round tag-logo" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARS ===================== -->
+<section id="cars">
+  <div class="orb o3"></div>
+  <div class="wrap">
+    <div class="head center rv"><span class="eyebrow">Our Fleet</span><h2>รถที่<em>ให้บริการ</em></h2>
+      <p class="lead">เลือกรถให้เหมาะกับจำนวนคน สัมภาระ และเส้นทาง สะอาด แอร์เย็น พร้อมใช้งานตลอดเวลา</p></div>
+    <div class="cars">
+      <article class="car c1 rv">
+        <div class="ph"><img src="images/corolla-silver-front.jpg" alt="รถเล็ก Sedan Corolla Altis" onerror="this.style.display='none'"></div>
+        <div class="in"><h3>รถเล็ก (Sedan)</h3><span class="seat">Corolla Altis · 1–3 ท่าน</span><p>เหมาะสำหรับเดินทางในเมือง รับส่งสนามบิน ประชุมธุรกิจ หรือเดินทางต่างจังหวัดแบบส่วนตัว นั่งสบาย ประหยัด คล่องตัว</p><a class="btn b-ghost" href="tel:0835310641">ติดต่อบริการ</a></div>
+      </article>
+      <article class="car c2 rv d1">
+        <div class="ph"><img src="images/camry-black.jpg" alt="รถ Executive Toyota Camry" onerror="this.style.display='none'"></div>
+        <div class="in"><h3>รถ Executive</h3><span class="seat">Camry · 1–3 ท่าน</span><p>เหมาะกับงานธุรกิจและแขก VIP นั่งหรู เงียบสงบ พร้อมคนขับแต่งกายสุภาพ ตรงเวลาทุกนัดหมาย</p><a class="btn b-ghost" href="tel:0835310641">ติดต่อบริการ</a></div>
+      </article>
+      <article class="car c3 rv d2">
+        <div class="ph"><img src="images/fortuner-seaview.jpg" alt="รถ SUV Toyota Fortuner" onerror="this.style.display='none'"></div>
+        <div class="in"><h3>รถ SUV</h3><span class="seat">Fortuner · 1–5 ท่าน</span><p>พื้นที่กว้างขึ้น นั่งสบาย ขึ้นเขาและเดินทางไกลได้ดี รองรับสัมภาระจำนวนมาก เหมาะกับครอบครัวและนักท่องเที่ยว</p><a class="btn b-ghost" href="tel:0835310641">ติดต่อบริการ</a></div>
+      </article>
+      <article class="car c4 rv d3">
+        <div class="ph van-ph"><span><b>🚐</b>รถตู้ VIP<br>สอบถามคิวรถได้เลย</span></div>
+        <div class="in"><h3>รถตู้ VIP</h3><span class="seat">4–10 ท่าน</span><p>รองรับหมู่คณะ ทริปท่องเที่ยว สัมมนา รับส่งพนักงาน รถกว้างขวาง พร้อมคนขับมืออาชีพ</p><a class="btn b-ghost" href="tel:0835310641">ติดต่อบริการ</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RENT ===================== -->
+<section id="rent" class="alt">
+  <div class="wrap feat rev">
+    <div class="rv">
+      <span class="eyebrow">Car with Driver</span>
+      <h2>บริการเช่ารถ<em>พร้อมคนขับ</em></h2>
+      <p>สำหรับลูกค้าที่ต้องการความสะดวกสบาย ไม่ต้องขับรถเอง เหมาะกับการเดินทางประชุม งานธุรกิจ เที่ยวต่างจังหวัด เที่ยวทะเล-ภูเขา หรือใช้งานรายวัน พร้อมคนขับสุภาพ ตรงเวลา และดูแลตลอดการเดินทาง</p>
+      <ul class="ticks"><li>เหมาครึ่งวัน เต็มวัน หรือหลายวัน</li><li>แวะเที่ยว แวะถ่ายรูป ตามโปรแกรมที่ตกลง</li><li>คนขับคนเดิมตลอดทริป คุ้นเคยและไว้ใจได้</li></ul>
+      <div class="btn-row">
+        <a class="btn b-call" href="tel:0835310641">โทรจองรถ</a>
+        <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE OA</a>
+        <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="feat-wrap rv d1">
+      <div class="ph feat-img tall"><img src="images/owner-portrait.jpg" alt="เช่ารถพร้อมคนขับ" onerror="this.style.display='none'"></div>
+      <div class="slot logo round tag-logo" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VAN ===================== -->
+<section id="van">
+  <div class="wrap feat">
+    <div class="feat-wrap rv">
+      <div class="ph feat-img"><img src="images/fortuner-seaview.jpg" alt="เหมารถตู้และรถ SUV เที่ยวทั่วไทย" onerror="this.style.display='none'"></div>
+      <div class="slot logo round tag-logo" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้" onerror="this.remove()"></div>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow">VIP Van & Group</span>
+      <h2>บริการเหมารถตู้ <em>พร้อมคนขับ</em></h2>
+      <p>เหมารถตู้และจัดรถหลายคันสำหรับหมู่คณะ ครอบครัวใหญ่ ทริปท่องเที่ยว สัมมนา หรือรับส่งพนักงาน รถกว้างขวาง นั่งสบาย พร้อมเดินทางได้ทั่วประเทศไทย</p>
+      <ul class="ticks"><li>รถตู้ VIP 4–10 ท่าน</li><li>จัดรถหลายคันสำหรับกรุ๊ปทัวร์</li><li>พื้นที่สัมภาระกว้าง</li></ul>
+      <div class="btn-row">
+        <a class="btn b-call" href="tel:0835310641">โทรจองรถ</a>
+        <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE OA</a>
+        <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIZES + DRIVER PROFILE ===================== -->
+<section id="province" class="alt">
+  <div class="wrap">
+    <div class="head center rv"><span class="eyebrow">Choose Your Size</span><h2>เลือกขนาดรถ<em>เหมาทั่วไทย</em></h2></div>
+    <div class="sizes">
+      <div class="size rv"><div class="n">3–4</div><h3>บริการเหมารถเล็ก</h3><small>เหมาะสำหรับ 3–4 ท่าน</small></div>
+      <div class="size rv d1"><div class="n">5–6</div><h3>บริการเหมารถใหญ่ (SUV)</h3><small>เหมาะสำหรับ 5–6 ท่าน</small></div>
+      <div class="size rv d2"><div class="n">10</div><h3>บริการเหมารถตู้</h3><small>เหมาะสำหรับ 10 ท่าน</small></div>
+    </div>
+    <p class="note rv">เหมารถแบบส่วนตัวไปได้ทุกจังหวัดทั่วไทย ทั้งเที่ยวเดียว ไป-กลับ เหมารายวัน และหลายวัน ไม่ต้องต่อรถ เหมาะสำหรับท่องเที่ยว กลับภูมิลำเนา ติดต่อธุรกิจ หรือเดินทางพร้อมครอบครัว จำนวนที่นั่งจริงขึ้นกับรุ่นรถและปริมาณสัมภาระ</p>
+
+    <div class="driver rv">
+      <div class="pf">
+        <div class="slot profile round" data-label="ใส่รูปโปรไฟล์&#10;(profile.jpg)"><img src="images/profile.jpg" alt="โปรไฟล์คนขับ Milyn" onerror="this.remove()"></div>
+        <div class="slot logo round" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้ Milyn" onerror="this.remove()"></div>
+      </div>
+      <div>
+        <span class="eyebrow">Your Driver</span>
+        <h2 style="font-size:1.8rem">คนขับรถเหมา<em>มืออาชีพ</em></h2>
+        <p>สุภาพ ตรงเวลา รู้เส้นทาง และดูแลคุณเหมือนคนในครอบครัว ด้วยประสบการณ์กว่า 10 ปี เพื่อให้ทุกการเดินทางปลอดภัยและสบายใจ — Safety · Comfort · Smile</p>
+        <div class="chips"><span>🛡️ Safety</span><span>🛋️ Comfort</span><span>😊 Smile</span><span>⏱️ ตรงเวลา</span><span>🇹🇭 ทั่วไทย</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TAXI / ADVANCE ===================== -->
+<section id="taxi">
+  <div class="wrap feat rev">
+    <div class="rv">
+      <span class="eyebrow">Express & Advance Booking</span>
+      <h2>เรียก-เหมารถ <em>ด่วน / จองล่วงหน้า</em></h2>
+      <p>โทรเรียกรถด่วนหรือจองล่วงหน้าได้ตลอด 24 ชั่วโมง ให้บริการทั้งในเมืองและต่างจังหวัด เหมาะสำหรับรับส่งงาน ครอบครัว สนามบิน หรือเดินทางเร่งด่วน ด้วยคนขับมืออาชีพและรถพร้อมใช้งาน</p>
+      <p style="margin-bottom:8px">แนะนำให้จองล่วงหน้า เพื่อให้มั่นใจว่ามีรถพร้อมตรงเวลา โดยเฉพาะ:</p>
+      <div class="tips">
+        <div class="tip">เดินทางไปสนามบิน</div><div class="tip">รับ-ส่งสถานีรถไฟ / ขนส่ง</div><div class="tip">นัดประชุม / พบลูกค้า</div><div class="tip">เที่ยวต่างจังหวัด</div><div class="tip">เดินทางช่วงเทศกาล</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn b-call" href="tel:0835310641">📞 โทร</a>
+        <a class="btn b-line" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE</a>
+        <a class="btn b-wa" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="feat-wrap rv d1">
+      <div class="ph feat-img"><img src="images/corolla-silver-side.jpg" alt="เรียกรถด่วน จองล่วงหน้า" onerror="this.style.display='none'"></div>
+      <div class="slot logo round tag-logo" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT + FORM ===================== -->
+<section id="contact" class="alt">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="wrap form-wrap">
+    <div class="rv">
+      <span class="eyebrow">Book Anytime</span>
+      <h2>ติดต่อ<em>จองรถเหมา</em></h2>
+      <p class="lead">โทรหรือทักแชตได้ 24 ชั่วโมง หรือกรอกฟอร์มแล้วกดส่งผ่าน WhatsApp / LINE ได้ทันที</p>
+      <div class="contacts">
+        <a class="contact" href="tel:0835310641"><div class="ci" style="background:linear-gradient(135deg,#4ade80,#16a34a)">📞</div><div><small>CALL US</small><b>083-531-0641 · 095-420-9306</b></div></a>
+        <a class="contact" href="https://wa.me/66954209306" target="_blank" rel="noopener"><div class="ci" style="background:linear-gradient(135deg,#4ff08e,#1fb855)">💬</div><div><small>WHATSAPP</small><b>095-420-9306 · 083-531-0641</b></div></a>
+        <a class="contact" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener"><div class="ci" style="background:linear-gradient(135deg,#22e07a,#06b04a)">L</div><div><small>LINE ID</small><b>adul252400 · namza.2543</b></div></a>
+        <a class="contact" href="https://www.facebook.com/share/1Eve36Ujoy/" target="_blank" rel="noopener"><div class="ci" style="background:linear-gradient(135deg,#4f9bff,#1456d6)">f</div><div><small>FACEBOOK</small><b>Milyn Taxi Service</b></div></a>
+        <a class="contact" href="https://t.me/+66954209306" target="_blank" rel="noopener"><div class="ci" style="background:linear-gradient(135deg,#4fc3f7,#0e86c4)">✈</div><div><small>TELEGRAM</small><b>+66 95-420-9306</b></div></a>
+      </div>
+    </div>
+    <form class="rv d1" onsubmit="return false">
+      <div class="form-top">
+        <div class="slot logo round" data-label="ใส่&#10;โลโก้"><img src="images/logo.png" alt="โลโก้" onerror="this.remove()"></div>
+        <h3>ขอใบเสนอราคารถเหมา</h3>
+      </div>
+      <p class="hint">กรอกข้อมูลคร่าวๆ แล้วเราจะตอบกลับโดยเร็ว</p>
+      <div class="fg">
+        <div class="fld"><label for="name">ชื่อ-นามสกุล</label><input id="name" placeholder="คุณ..."></div>
+        <div class="fld"><label for="phone">เบอร์โทร / LINE</label><input id="phone" inputmode="tel" placeholder="08x-xxx-xxxx"></div>
+        <div class="fld"><label for="date">วันที่เดินทาง</label><input id="date" type="date"></div>
+        <div class="fld"><label for="time">เวลารับ</label><input id="time" type="time"></div>
+        <div class="fld"><label for="from">จุดรับ</label><input id="from" placeholder="เช่น สนามบินสุวรรณภูมิ"></div>
+        <div class="fld"><label for="to">จุดหมาย</label><input id="to" placeholder="เช่น พัทยา / เชียงใหม่"></div>
+        <div class="fld"><label for="pax">จำนวนผู้โดยสาร</label><input id="pax" type="number" min="1" max="50" placeholder="เช่น 3"></div>
+        <div class="fld"><label for="type">รถที่ต้องการ</label><select id="type"><option>รถเล็ก Sedan (1–3 ท่าน)</option><option>รถ Executive Camry (1–3 ท่าน)</option><option>รถ SUV (1–5 ท่าน)</option><option>รถตู้ VIP (4–10 ท่าน)</option><option>กรุ๊ปทัวร์ / หลายคัน</option></select></div>
+        <div class="fld full"><label for="note">รายละเอียดเพิ่มเติม</label><textarea id="note" placeholder="เช่น เหมา 3 วัน ไป-กลับ กระเป๋าใหญ่ 2 ใบ"></textarea></div>
+      </div>
+      <div class="fa">
+        <button class="btn b-wa" id="sendWa" type="button">💬 ส่งทาง WhatsApp</button>
+        <button class="btn b-line" id="sendLine" type="button">L ส่งทาง LINE</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="slot logo round" data-label="ใส่โลโก้&#10;(logo.png)"><img src="images/logo.png" alt="โลโก้ Milyn" onerror="this.remove()"></div>
+    <div class="brand">Milyn</div>
+    <p><b style="color:var(--gold1);font-weight:500">MILYN เหมารถทั่วไทย</b><br>โทร 083-531-0641 · 095-420-9306 · LINE adul252400 · WhatsApp +66 95 420 9306<br>เปิดบริการ 24 ชั่วโมง ทุกวัน</p>
+    <p class="copy">© <span id="yr"></span> MILYN Private Car Charter สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a style="background:linear-gradient(135deg,#4ade80,#16a34a);color:#04210f" href="tel:0835310641">📞 โทร</a>
+  <a style="background:linear-gradient(135deg,#22e07a,#06b04a);color:#fff" href="https://line.me/R/ti/p/@361dhaki" target="_blank" rel="noopener">LINE</a>
+  <a style="background:linear-gradient(135deg,#4ff08e,#1fb855);color:#04210f" href="https://wa.me/66954209306" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="toast" id="toast">คัดลอกข้อความแล้ว วางในแชต LINE ได้เลย</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// mark slots that actually loaded an image (switches dashed -> solid border)
+document.querySelectorAll('.slot img').forEach(img=>{
+  const mark=()=>img.parentElement.classList.add('has-img');
+  if(img.complete&&img.naturalWidth)mark();else img.addEventListener('load',mark);
+});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// animated counters (10+ / 77 / 24/7)
+const ease=t=>1-Math.pow(1-t,4);
+function runCount(el){
+  const to=+el.dataset.to,dur=1800+to*8,t0=performance.now();
+  (function tick(now){
+    const p=Math.min((now-t0)/dur,1);
+    el.textContent=Math.round(to*ease(p));
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}
+const counters=document.querySelectorAll('.count');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){counters.forEach(c=>c.textContent=c.dataset.to)}
+else{
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runCount(e.target);co.unobserve(e.target)}}),{threshold:.6});
+  counters.forEach(c=>co.observe(c));
+}
+
+// booking form
+document.getElementById('date').min=new Date().toISOString().split('T')[0];
+function msg(){const v=id=>document.getElementById(id).value.trim()||'-';
+return `สวัสดีครับ ต้องการจองรถเหมา (Milyn)\nชื่อ: ${v('name')}\nเบอร์โทร: ${v('phone')}\nวันที่เดินทาง: ${v('date')} เวลา ${v('time')}\nจุดรับ: ${v('from')}\nจุดหมาย: ${v('to')}\nผู้โดยสาร: ${v('pax')} ท่าน\nรถที่ต้องการ: ${v('type')}\nรายละเอียด: ${v('note')}`}
+document.getElementById('sendWa').onclick=()=>window.open('https://wa.me/66954209306?text='+encodeURIComponent(msg()),'_blank');
+document.getElementById('sendLine').onclick=async()=>{
+  const m=msg();
+  try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+  setTimeout(()=>window.open('https://line.me/R/ti/p/@361dhaki','_blank'),700);
+};
+</script>
+</body>
+</html>
+
